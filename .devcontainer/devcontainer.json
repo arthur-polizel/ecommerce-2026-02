@@ -1,0 +1,37 @@
+{
+  "name": "Projeto",
+
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  "forwardPorts": [8080, 3306],
+
+  "customizations": {
+    // Customizações referentes ao Visual Studio Code
+    "vscode": {
+      // Especifica as extensões que serão instaladas
+      "extensions": [
+        "ms-azuretools.vscode-docker", // Docker        
+        "vscjava.vscode-java-pack", // Java       
+        "vmware.vscode-spring-boot", // Spring Boot          
+        "vscjava.vscode-spring-boot-dashboard", //. Dashboard de apps
+        "cweijan.vscode-mysql-client2" // MySQL        
+      ],
+
+      "settings": {
+        // Define configurações visuais e de ambiente do Visual Studio COde
+        "workbench.colorTheme": "Dark Modern",
+        "editor.fontSize": 14, // Fonte do Editor
+        "terminal.integrated.fontSize": 14, // Fonte do Terminal
+        "java.server.launchMode": "Standard" // Executa o Jva em modo "Normal
+      }
+    }
+  },
+
+  // Executa o comando definido na criação do container
+  "postCreateCommand": "/bin/bash .devcontainer/init-mysql.sh",
+
+  // Executa o comando especificado na inicialização do container
+  "postStartCommand": "service mysql start"
+}
