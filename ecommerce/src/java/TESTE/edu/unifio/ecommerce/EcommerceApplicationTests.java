@@ -1,4 +1,4 @@
-package br.edu.unifio.ecommerce;
+package TESTE.edu.unifio.ecommerce;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
